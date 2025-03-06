@@ -1,3 +1,8 @@
+# current issues:
+# finds another opponent if the chosen character is dead
+# the death of opponents are not registered over the next match
+# opponent that are dead will die once the fight starts
+
 # LIBRARIES
 import time
 import random
@@ -93,7 +98,7 @@ def get_valid_int_input(max_num):
             print("Please enter a number")
 
 
-# Display all the avaible charaters's name
+# Display all the available character's name
 def display_characters():
     print('*' * 50)
     print("Pick a character")
@@ -103,7 +108,7 @@ def display_characters():
 
     current_character = get_valid_int_input(len(characters))
     print(f"You have chosen {characters[current_character - 1]['Name']}")
-    return (characters[current_character - 1])
+    return characters[current_character - 1]
 
 
 def find_opponents():
@@ -117,28 +122,28 @@ def battle(character, opponent):
     while True:
         # check if opponent is still alive
         if opponent['Health'] <= 0:
-            return (character)
+            return character
 
         # Opponent Attacks
         print('*' * 50)
         opponent_attack_name = get_random_opponent_attack(opponent)
 
-        ##Opponent Attack Maths
-        print(
-            f"{opponent['Name']} used {opponent_attack_name} dealing {opponent['Attacks'][opponent_attack_name]} damage")
+        # Opponent Attack Maths
+        print(f"{opponent['Name']} used {opponent_attack_name} dealing {opponent['Attacks'][opponent_attack_name]} damage")
         character['Health'] = character['Health'] - opponent['Attacks'][opponent_attack_name]
         print(f"You only have {character['Health']} health left after {opponent['Name']} used {opponent_attack_name}")
         random_countdown(7)
 
         # checks if player is still alive
         if character['Health'] <= 0:
-            return (opponent)
+            return opponent
 
         # Player Attacks
         print('*' * 50)
         print("Pick your attack")
         for attack_no, attack_name in enumerate(character['Attacks'].keys()):
             print(f"{attack_no + 1}. {attack_name}")
+
         choice = get_valid_int_input(len(character['Attacks']))
 
         character_attack_list = []
@@ -147,7 +152,7 @@ def battle(character, opponent):
 
         attack_name = character_attack_list[choice - 1]
 
-        ##Player Attacks Maths
+        # Player Attacks Maths
         print('*' * 50)
         print(f"You used {attack_name} on {opponent['Name']} dealing {character['Attacks'][attack_name]} damage")
         opponent['Health'] = opponent['Health'] - character['Attacks'][attack_name]
@@ -177,28 +182,29 @@ while True:
     run_or_fight_choice = get_valid_int_input(2)
 
     if run_or_fight_choice == 1:
-        print(f"You have choosen to fight {current_opponent['Name']}")
+        print(f"You have chosen to fight {current_opponent['Name']}")
         current_character = display_characters()
 
-        # checks if the chossen character is dead or alive
-        if current_character['Health'] <= 0:
-            # !!Create Redirect Code!!
-            pass
-        else:
+        # checks if the chosen character is dead or alive
+        if current_character['Health'] > 0:
             victor = battle(current_character, current_opponent)
 
-        # deals with the battle aftermath
-        if victor == current_character:
-            print("You have emerged victorous!!")
-            total_eliminations.append(current_opponent)
+            # deals with the battle aftermath
+            if victor == current_character:
+                print("You have emerged victorious!!")
+                total_eliminations.append(current_opponent)
+            elif victor == current_opponent:
+                dead_allies.append(current_character)
+                print(f"Your character {current_character['Name']} is eliminated")
 
-        elif victor == current_opponent:
-            dead_allies.append(current_character)
-            print(f"Your character {current_opponent['Name']} is eliminated")
+        else:
+            print("Please pick a ally that is alive (Hint: Health must be more than 0)")
 
+        # if all players are dead
+        if len(characters) == len(dead_allies):
             print("GAME OVER - You Died")
             print('*' * 50)
             print("PERSONAL HALL OF FAME")
             print(f"Eliminations: {len(total_eliminations)}")
-            print(f"Deceased Allies: ")
+
     random_countdown(7)
