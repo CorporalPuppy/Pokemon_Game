@@ -7,7 +7,7 @@
 import time
 import random
 
-# character information
+# List of Playable Character Information.
 characters = [{"Name": "Miguel Diaz",
                "Health": 110,
                "Attacks": {"Jab": 5,
@@ -44,6 +44,7 @@ characters = [{"Name": "Miguel Diaz",
                },
               ]
 
+# List of Enemy Character Information.
 opponents = [{"Name": "Tory Nickels",
               "Health": 75,
               "Attacks": {"Rounded Assault": 30,
@@ -64,18 +65,23 @@ opponents = [{"Name": "Tory Nickels",
               }
              ]
 
-total_eliminations = []
-dead_allies = []
+total_eliminations = []  # Stores the information of eliminated enemy.
+dead_allies = []  # Stores the information of deceased allies.
 
 
 # FUNCTIONS
 def generate_random_num(max_num):
+    # This function generates a random number using the random library.
+    # Parameters include max_num which will specify the maximum randomly generated number.
+    # Returns the randomly generated number .
     num = random.randint(1, max_num)
     return num
 
 
-# random number generator that sleeps based on the number
 def random_countdown(max_num):
+    # This function randomly generates a number and uses it to create a waiting screen using a '.' character.
+    # Parameters include max_num which will specify the maximum randomly generated number.
+    # This function does not return a value.
     countdown = random.randint(2, max_num)
     for i in range(countdown):
         print('.', end=" ")
@@ -83,14 +89,17 @@ def random_countdown(max_num):
     print('.')
 
 
-# asks the user for a valid int input
 def get_valid_int_input(max_num):
+    # This function reuses the user input error detection codes into a while loop.
+    # Parameters include max_num which will specify the maximum allowed number answer. max_num is number inclusive.
+    # The function returns a valid user inputted number.
     while True:
         try:
             choice = int(input("Answer: "))
-            if choice > max_num and choice < 0:
+            # checks if inputted numeber
+            if max_num < choice < 0:
                 print(f"Please enter a number from 1 to {max}.")
-            elif choice <= max_num and choice > 0:
+            elif max_num >= choice > 0:
                 return choice
             else:
                 print(f"Please enter a number from 1 to {max}.")
@@ -129,7 +138,8 @@ def battle(character, opponent):
         opponent_attack_name = get_random_opponent_attack(opponent)
 
         # Opponent Attack Maths
-        print(f"{opponent['Name']} used {opponent_attack_name} dealing {opponent['Attacks'][opponent_attack_name]} damage")
+        print(
+            f"{opponent['Name']} used {opponent_attack_name} dealing {opponent['Attacks'][opponent_attack_name]} damage")
         character['Health'] = character['Health'] - opponent['Attacks'][opponent_attack_name]
         print(f"You only have {character['Health']} health left after {opponent['Name']} used {opponent_attack_name}")
         random_countdown(7)
