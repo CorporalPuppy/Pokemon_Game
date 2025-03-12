@@ -71,17 +71,21 @@ dead_allies = []  # Stores the information of deceased allies.
 
 # FUNCTIONS
 def generate_random_num(max_num):
-    # This function generates a random number using the random library.
-    # Parameters include max_num which will specify the maximum randomly generated number.
-    # Returns the randomly generated number .
+    """
+    This function generates a random number using the random library.
+    Parameters include max_num which will specify the maximum randomly generated number.
+    Returns the randomly generated number .
+    """
     num = random.randint(1, max_num)
     return num
 
 
 def random_countdown(max_num):
-    # This function randomly generates a number and uses it to create a waiting screen using a '.' character.
-    # Parameters include max_num which will specify the maximum randomly generated number.
-    # This function does not return a value.
+    """
+    This function randomly generates a number and uses it to create a waiting screen using a '.' character.
+    Parameters include max_num which will specify the maximum randomly generated number.
+    This function does not return a value.
+    """
     countdown = random.randint(2, max_num)
     for i in range(countdown):
         print('.', end=" ")
@@ -90,37 +94,49 @@ def random_countdown(max_num):
 
 
 def get_valid_int_input(max_num):
-    # This function reuses the user input error detection codes into a while loop.
-    # Parameters include max_num which will specify the maximum allowed number answer. max_num is number inclusive.
-    # The function returns a valid user inputted number.
+    """
+    This function reuses the user input error detection codes into a while loop.
+    Parameters include max_num which will specify the maximum allowed number answer. max_num is number inclusive.
+    The function returns a valid user inputted number.
+    """
     while True:
         try:
             choice = int(input("Answer: "))
-            # checks if inputted numeber
+            # checks if inputted number is within the range of expected numbers
             if max_num < choice < 0:
                 print(f"Please enter a number from 1 to {max}.")
             elif max_num >= choice > 0:
                 return choice
             else:
                 print(f"Please enter a number from 1 to {max}.")
+
         except ValueError:
             print("Please enter a number")
 
 
-# Display all the available character's name
 def display_characters():
+    """
+    This function displays playable character to the user alongside the feature to chose which character
+    This function does not require or have a parameter
+    The function returns the character that has been chosen for use by the user
+    """
     print('*' * 50)
     print("Pick a character")
 
     for i in range(len(characters)):
         print(f"{i + 1}. {(characters[i]['Name'])} : {(characters[i]['Health'])} Health Left")
 
-    current_character = get_valid_int_input(len(characters))
+    current_character = get_valid_int_input(len(characters))  # sets current character to the chosen character
     print(f"You have chosen {characters[current_character - 1]['Name']}")
     return characters[current_character - 1]
 
 
 def find_opponents():
+    """
+    This function will get a random opponent as the current enemy and stores it inside a variable
+    This function does not require a parameter to operate
+    The function returns the randomly chosen opponent as the enemy against the user.
+    """
     print('*' * 50)
     current_opponent = opponents[(generate_random_num(len(opponents))) - 1]
     print(f"You have encountered a crazy {current_opponent['Name']}")
@@ -128,27 +144,32 @@ def find_opponents():
 
 
 def battle(character, opponent):
+    """
+    This function runs the entire battle sequence math that is required for the program to run smoothly
+    :param character: Character will hold the current user playable character that will match against the enemy
+    :param opponent: Opponent will hold the current enemy of the user that will fight the user
+    :return: This function returns whoever the VICTOR of the battle.
+    """
     while True:
-        # check if opponent is still alive
-        if opponent['Health'] <= 0:
+        if opponent['Health'] <= 0:  # checks if the opponent health is 0. This would mean the user is the VICTOR
             return character
 
-        # Opponent Attacks
         print('*' * 50)
         opponent_attack_name = get_random_opponent_attack(opponent)
 
-        # Opponent Attack Maths
+        # The following lines will display and calculate the opponents attack that is dealt onto the user.
+        # This will also display the battle sequence that is happening
         print(
             f"{opponent['Name']} used {opponent_attack_name} dealing {opponent['Attacks'][opponent_attack_name]} damage")
         character['Health'] = character['Health'] - opponent['Attacks'][opponent_attack_name]
         print(f"You only have {character['Health']} health left after {opponent['Name']} used {opponent_attack_name}")
-        random_countdown(7)
+        random_countdown(7)  # Pauses the entire game for user to digest the previous info
 
-        # checks if player is still alive
-        if character['Health'] <= 0:
+        if character['Health'] <= 0:  # checks if the user's health is 0. This would mean the opponent is the VICTOR
             return opponent
 
-        # Player Attacks
+        # The following lines will display the user's playable character's move-set.
+        # This following will also store the user's move-set choice against the enemy.
         print('*' * 50)
         print("Pick your attack")
         for attack_no, attack_name in enumerate(character['Attacks'].keys()):
@@ -162,15 +183,21 @@ def battle(character, opponent):
 
         attack_name = character_attack_list[choice - 1]
 
-        # Player Attacks Maths
+        # The following lines will display and calculate the user's attack that is dealt onto the opponent.
+        # This will also display the battle sequence that is happening throughout the battle
         print('*' * 50)
         print(f"You used {attack_name} on {opponent['Name']} dealing {character['Attacks'][attack_name]} damage")
         opponent['Health'] = opponent['Health'] - character['Attacks'][attack_name]
         print(f"{opponent['Name']} only has {opponent['Health']} health after you used {attack_name}")
-        random_countdown(7)
+        random_countdown(7) # Pauses the entire game for user to digest the previous info
 
 
 def get_random_opponent_attack(opponent):
+    """
+    This function's purpose is to acquire a random attack from the current opponent's move_set stored in the dictionary.
+    :param opponent: This will store the opponent that will be subject to chose from of random attacks.
+    :return: This function will return the key value of the opponent's attack-set
+    """
     attack_index = generate_random_num(len(opponent['Attacks']) - 1)
 
     opponent_attack_list = []
