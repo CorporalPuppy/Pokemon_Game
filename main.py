@@ -211,22 +211,26 @@ def get_random_opponent_attack(opponent):
 
 # MAIN
 while True:
-    # find opponents
-    current_opponent = find_opponents()  # note: returns the index number of the opponent in the dictionary
+    current_opponent = find_opponents()  # Calls the function that will display all the playable characters.
     print("What would you do?")
     print("1. Fight")
     print("2. Run")
     run_or_fight_choice = get_valid_int_input(2)
 
+    # The following code will manage the battle sequences.
+    # This will also manage what will happen after each battle depeing on the VICTOR.
     if run_or_fight_choice == 1:
         print(f"You have chosen to fight {current_opponent['Name']}")
         current_character = display_characters()
 
-        # checks if the chosen character is dead or alive
+        # Checks if the chosen character is dead or alive
+        # If user is still alive then we will initiate the battle
         if current_character['Health'] > 0:
             victor = battle(current_character, current_opponent)
 
-            # deals with the battle aftermath
+            # These will deal with what will happen after either player or enemy is eliminated.
+            # If the user emerges victorious then we will append the opponent to the hall of fame.
+            # Else if the user dies to the enemy then we will append the current character to one of the dead allies
             if victor == current_character:
                 print("You have emerged victorious!!")
                 total_eliminations.append(current_opponent)
@@ -234,14 +238,15 @@ while True:
                 dead_allies.append(current_character)
                 print(f"Your character {current_character['Name']} is eliminated")
 
-        else:
+        else:  # This will run if chosen character by the user is not alive rather it WAS killed.
             print("Please pick a ally that is alive (Hint: Health must be more than 0)")
 
-        # if all players are dead
+        # This will run the overall Game Over sequences
+        # This condition will be achieved if all the characters of the user is dead.
         if len(characters) == len(dead_allies):
             print("GAME OVER - You Died")
             print('*' * 50)
             print("PERSONAL HALL OF FAME")
             print(f"Eliminations: {len(total_eliminations)}")
 
-    random_countdown(7)
+    random_countdown(7)  # A short pause before another match will begin
