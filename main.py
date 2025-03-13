@@ -1,7 +1,15 @@
-# current issues:
-# finds another opponent if the chosen character is dead
-# the death of opponents are not registered over the next match
-# opponent that are dead will die once the fight starts
+"""
+CURRENT ISSUES:
+1. finds another opponent if the chosen character is dead - ALMOST
+2. the death of opponents are not registered over the next match
+3. opponent that are dead will die once the fight starts
+
+POSSIBLE ADDITIONS:
+1. Add unique death messages to each character
+2. Unique attacks that negates the next attack by the opponent
+3. add accuracy stat
+4. make the first move user random
+"""
 
 # LIBRARIES
 import time
@@ -209,6 +217,22 @@ def get_random_opponent_attack(opponent):
     return opponent_attack_name
 
 
+def get_2d_index_value(target, base):
+    """
+    This function is designed to find the index number of the target list inside the base list.
+    Target Parameter will store the list we want to find the index number of from the base list.
+    Base Parameter will be the list is the function is trying to locate the target within.
+    This will return the index number of the target list.
+    """
+    found_suspect = False
+    for suspect in range(len(base)):
+        if base[suspect]['Name'] == target['Name']:
+            found_suspect = True
+            return suspect
+    if found_suspect == False:
+        return f"Cannot Find {target['Name']} in the base list"
+
+
 # MAIN
 while True:
     current_opponent = find_opponents()  # Calls the function that will display all the playable characters.
@@ -233,10 +257,25 @@ while True:
             # Else if the user dies to the enemy then we will append the current character to one of the dead allies
             if victor == current_character:
                 print("You have emerged victorious!!")
+
+                # The following code will append the current enemy to the dead enemies.
+                # The following will also remove the current enemy from the opponents list.
+                # This will avoid the program from using the same opponent again later.
                 total_eliminations.append(current_opponent)
+
+                current_opponent_index = get_2d_index_value(current_opponent, opponents)
+                opponents.pop(opponents[current_opponent_index])
+
             elif victor == current_opponent:
-                dead_allies.append(current_character)
                 print(f"Your character {current_character['Name']} is eliminated")
+
+                # The following code will append the current character to the dead enemies.
+                # The following will also remove the current character from the character list.
+                # This will avoid the user from picking a dead character.
+                dead_allies.append(current_character)
+
+                current_character_index = get_2d_index_value(current_character, characters)
+                characters.pop(characters[current_character_index])
 
         else:  # This will run if chosen character by the user is not alive rather it WAS killed.
             print("Please pick a ally that is alive (Hint: Health must be more than 0)")
